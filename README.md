@@ -1,70 +1,116 @@
-# Bobi Between
+<p align="center">
+  <img src="docs/images/header.png" width="1280" alt="Bobi Between: a live call translator that suggests replies">
+</p>
 
-A live call translator that also helps you answer. When the other person speaks, you see what they said in
-your language. Under it are two short replies you can say back, each written in their language with yours
+<p align="center">What they said in your language, and two replies you can say back in theirs.</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-38844a" alt="License: MIT"></a>
+  <a href="#status"><img src="https://img.shields.io/badge/status-early,_command_line-2b1610" alt="Status: early, command line"></a>
+  <a href="#languages"><img src="https://img.shields.io/badge/languages-EN_PT_ES_DE_FR-2b1610" alt="Languages: English, Portuguese, Spanish, German, French"></a>
+  <a href="docs/test-runs/2026-12-11.md"><img src="https://img.shields.io/badge/language_test-20%2F20_pairs-38844a" alt="Language test: 20 of 20 pairs passed"></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/run.png" width="1280" alt="Terminal output of a real run. The user speaks English and the other person Portuguese. For each of three Portuguese lines, the English translation appears, then two suggested replies in Portuguese with their English meaning underneath, then the timings: translations in 0.63 to 0.86 seconds, replies done in 1.05 to 1.44 seconds. A final block offers two different answers to the last line.">
+</p>
+
+Bobi Between is a live call translator. When the other person speaks, you see what they said in your
+language. Under it are two short replies you can say back, each written in their language with yours
 underneath, so you know what you're saying.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-38844a)](./LICENSE)
-[![Status: early spike](https://img.shields.io/badge/status-early_spike-2b1610)](#status)
-[![Runs locally](https://img.shields.io/badge/runs-locally-2b1610)](#privacy-and-consent)
-[![Bring your own keys](https://img.shields.io/badge/API_keys-bring_your_own-2b1610)](#try-the-spike)
+Replies never make up facts, numbers, times or promises. Where one is needed, the reply offers to check, or
+leaves a blank for you to fill in, such as `[your company]`.
 
 ## Status
 
-This is the start of the project, built in the open. Today there's a [spec](docs/spec.md) and a command-line
-spike that runs the translate-and-reply loop. There's no app to install yet.
+Early, and built in the open. What runs today is a command-line app:
 
-## How it will work
+- **Conversation mode:** type or paste what they said and get the translation and two replies. `d` gives
+  different answers, `w` translates a reply you write yourself.
+- **Sample mode:** plays a file of lines, for trying it without a call.
+- **Audio mode:** streams a WAV file through Deepgram speech to text, then translates each line.
 
-1. Before the call, pick your language and the language the other person will speak. A consent notice comes
-   first (see below).
-2. They say something. A few seconds after they finish (the target is under three), you see it in your language.
-3. Two replies appear under it, each in their language with yours underneath. Read one out, or press
-   **Different answers** for two more.
-4. Or type your own reply in your language and get it back in theirs, ready to say.
+The desktop app, which would listen to whatever your computer plays during a call, isn't built yet. See
+[What's next](#whats-next).
 
-Replies never make up facts, numbers, dates or promises. Where one is needed, the reply offers to check.
+## Languages
 
-It listens to whatever your computer plays, so it works with any call app: a browser call, WhatsApp Desktop,
-or a phone call routed through your PC.
+English, Portuguese (Portugal), Spanish, German and French, in every direction: 20 pairs. All 20 were run with
+real model calls on 2026-12-11 and passed. The full outputs are in
+[docs/test-runs/2026-12-11.md](docs/test-runs/2026-12-11.md).
 
-## Privacy and consent
+## Try it
 
-- **Nothing is stored by default:** no audio, no transcript, no log file.
-- Audio goes to Deepgram for speech to text, and text goes to Anthropic for translation, both under your own
-  API keys. Nothing goes anywhere else.
-- **Ask first.** In many places, recording or transcribing a call needs everyone's consent; in Portugal, for
-  example, Penal Code article 199 applies. The app will show a consent notice before every call, with a line
-  you can read out in the other person's language.
+Needs Node 24 and pnpm, and an [Anthropic API key](https://console.anthropic.com/). Audio mode also needs a
+[Deepgram API key](https://console.deepgram.com/).
 
-## Cost
+```
+git clone https://github.com/Bobi-Labs/bobi-between.git
+cd bobi-between
+pnpm install
+```
 
-Roughly $0.43 to $0.78 per call-hour at list prices, paid to Deepgram and Anthropic on your own keys. The
-working is in the [spec](docs/spec.md#cost-per-call-hour).
-
-## Try the spike
-
-Needs Node 24 and pnpm. Put your keys in a `.env` file at the repo root:
+Put your keys in a `.env` file at the repo root. It's gitignored.
 
 ```
 ANTHROPIC_API_KEY=...
 DEEPGRAM_API_KEY=...
 ```
 
-Then:
+Then pick your language with `--me` and theirs with `--them` (`en`, `pt`, `es`, `de` or `fr`):
 
 ```
-pnpm install
-pnpm spike --sim lines-pt.txt --them pt --me en
+pnpm start --me en --them pt
 ```
 
-`--sim` feeds in typed lines, so only the Anthropic key is used. To run a real audio clip through Deepgram on
-Windows, make the English test clip with the built-in Windows voice and stream it:
+Or play a sample file in their language (there's one for each language in `samples/`):
 
 ```
-powershell -File spike/make-clip.ps1
-pnpm spike --audio clip-en.wav --them en --me pt
+pnpm start --me en --them de --sim samples/de.txt
 ```
+
+Audio mode, on Windows: make an English test clip with the built-in Windows voice, then stream it.
+
+```
+powershell -File scripts/make-clip.ps1
+pnpm start --me pt --them en --audio scripts/clip-en.wav
+```
+
+Run the language test yourself (20 model calls, about $0.003):
+
+```
+pnpm test:languages
+```
+
+## Measured so far
+
+| What | Result | Record |
+|---|---|---|
+| Translation on screen after a typed line arrives | 0.56 to 0.84 s, across all 20 pairs | [language test](docs/test-runs/2026-12-11.md) |
+| Both replies done | 1.06 to 1.54 s | [language test](docs/test-runs/2026-12-11.md) |
+| End of speech to translation on screen, one 19-second clip of synthetic English | 0.78 to 1.18 s | [audio test](docs/test-runs/2026-12-11-audio.md) |
+
+Not measured yet: real call audio, with noise, accents and people talking over each other. Cost per call-hour
+is estimated at about $0.43 to $0.78 at list prices; the working is in the
+[spec](docs/spec.md#cost-per-call-hour).
+
+## Privacy and keys
+
+- **Nothing is stored:** no audio, no transcript, no log file.
+- Text goes to Anthropic, and in audio mode the audio goes to Deepgram, both under your own API keys. Nothing
+  goes anywhere else.
+- Your keys stay in your local `.env` file, which git ignores.
+- **Ask first.** In many places, transcribing a call needs everyone's consent; in Portugal, for example, Penal
+  Code article 199 applies. The planned desktop app will show a consent notice before every call.
+
+## What's next
+
+- The desktop app: capture of the computer's audio, the consent notice first, one card per line with
+  Different answers and Write your own buttons.
+- Audio tests in all five languages, then a consented test on a real call.
+
+The plan and the reasoning are in the [spec](docs/spec.md).
 
 ## Licence
 

@@ -1,4 +1,4 @@
-// Deepgram Nova-3 streaming client, trimmed to what the spike needs: one
+// Deepgram Nova-3 streaming client, trimmed to what this app needs: one
 // channel, a chosen language ('multi' for code-switching), final transcripts.
 // Written against @deepgram/sdk v5 (listen.v1.connect, "message" events
 // discriminated by `type`, sendMedia / sendFinalize / sendCloseStream).

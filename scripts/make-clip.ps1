@@ -1,4 +1,4 @@
-# Makes the spike's English test clip with the built-in Windows voice (no download, no account).
+# Makes an English test clip for audio mode with the built-in Windows voice (no download, no account).
 # 16 kHz, 16-bit, mono WAV: what the Deepgram client is configured for.
 param([string]$Out = "clip-en.wav")
 Add-Type -AssemblyName System.Speech
