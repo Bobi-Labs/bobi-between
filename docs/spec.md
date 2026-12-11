@@ -20,7 +20,10 @@ copies User 1's blanks into the other half in case it doesn't.
 ## Languages
 
 English, Portuguese (Portugal), Spanish, German and French, in every direction: 20 pairs. Each pair was run with
-real model calls on 2026-12-11 and passed. The outputs are in [test-runs/2026-12-11.md](test-runs/2026-12-11.md).
+real model calls on 2026-12-11 and passed the test's checks: a translation and two replies, in the right form,
+with any blanks the same in both halves. The test doesn't judge translation quality; the outputs are in
+[test-runs/2026-12-11.md](test-runs/2026-12-11.md) to read. One known error, from the [second audio run](test-runs/2026-12-11-audio.md): "what would you
+need from us" came out in French as "from you", reversing who gives what.
 
 Deepgram's multilingual mode covers more languages than these five. Adding one here means a sample file, an entry
 in the language list, and a passing test run.

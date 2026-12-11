@@ -37,8 +37,11 @@ The desktop app, which would listen to whatever your computer plays during a cal
 ## Languages
 
 English, Portuguese (Portugal), Spanish, German and French, in every direction: 20 pairs. All 20 were run with
-real model calls on 2026-12-11 and passed. The full outputs are in
-[docs/test-runs/2026-12-11.md](docs/test-runs/2026-12-11.md).
+real model calls on 2026-12-11 and passed the test's checks: a translation and two replies came back, in the
+right form. The test doesn't judge translation quality. The outputs are in
+[docs/test-runs/2026-12-11.md](docs/test-runs/2026-12-11.md) for anyone to read, and the model does make
+mistakes: in [one audio run](docs/test-runs/2026-12-11-audio.md), "what would you need from us" came out in
+French as "from you".
 
 ## Try it
 
