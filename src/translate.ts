@@ -33,6 +33,8 @@ export interface Reply { them: string; me: string }
 export interface Result {
   translation: string;
   replies: Reply[];
+  /** Replies left out because their two halves disagreed (see parse). */
+  dropped: number;
   raw: string;
   // Milliseconds from the start of the call to: first token, translation complete, all done.
   timing: { firstToken: number; translation: number; done: number };
@@ -163,6 +165,10 @@ const BLANK_RE = /\[[^\]]+\]/g;
  * user's-language blanks are copied into the other half, in order, when both
  * halves have the same number of them.
  */
+function blankCount(s: string): number {
+  return (s.match(BLANK_RE) ?? []).length;
+}
+
 export function sameBlanks(reply: Reply): Reply {
   const mine = reply.me.match(BLANK_RE) ?? [];
   const theirs = reply.them.match(BLANK_RE) ?? [];
@@ -172,14 +178,22 @@ export function sameBlanks(reply: Reply): Reply {
 }
 
 /** Read the T / 1 / 2 lines. Anything that doesn't match is left out of the parsed form (raw keeps it). */
-export function parse(raw: string): { translation: string; replies: Reply[] } {
+export function parse(raw: string): { translation: string; replies: Reply[]; dropped: number } {
   let translation = '';
   const replies: Reply[] = [];
+  let dropped = 0;
   for (const line of raw.split('\n')) {
     const t = line.match(/^\s*T:\s*(.+)$/);
     if (t?.[1]) translation = t[1].trim();
     const r = line.match(/^\s*[12]:\s*(.+?)\s*\|\|\s*(.+)$/);
-    if (r?.[1] && r[2]) replies.push(sameBlanks({ them: r[1].trim(), me: r[2].trim() }));
+    if (r?.[1] && r[2]) {
+      const reply = sameBlanks({ them: r[1].trim(), me: r[2].trim() });
+      // Different numbers of blanks mean the halves say different things (one fills in a
+      // date the other leaves blank, say). The user would read one and say the other,
+      // so the reply is dropped rather than shown.
+      if (blankCount(reply.them) === blankCount(reply.me)) replies.push(reply);
+      else dropped++;
+    }
   }
-  return { translation, replies };
+  return { translation, replies, dropped };
 }

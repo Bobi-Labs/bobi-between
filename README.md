@@ -19,8 +19,10 @@ Bobi Between is a live call translator. When the other person speaks, you see wh
 language. Under it are two short replies you can say back, each written in their language with yours
 underneath, so you know what you're saying.
 
-Replies never make up facts, numbers, times or promises. Where one is needed, the reply offers to check, or
-leaves a blank for you to fill in, such as `[your company]`.
+The model is told never to make up facts, numbers, times or promises. Where one is needed, the reply offers
+to check, or leaves a blank for you to fill in, such as `[your company]`. It can still slip, so read a reply
+before you say it. When the two languages of a reply don't match (one names a date, the other leaves a blank),
+the reply is left out and you're told.
 
 ## Status
 

@@ -58,7 +58,10 @@ function show(r: Result, heard: string | null, sttMs: number | null): void {
   if (heard !== null) console.log(`\n${dim(`${LANGUAGES[them as Lang]}:`)} ${heard}`);
   if (heard === null) console.log(`\n${dim('Different answers:')}`);
   else if (r.translation) console.log(`${bold(`${LANGUAGES[me as Lang]}:`)} ${bold(r.translation)}`);
-  if (r.replies.length === 0) {
+  if (r.dropped > 0) {
+    console.log(dim(`  (${r.dropped === 1 ? 'one reply was' : `${r.dropped} replies were`} left out: its two languages didn't say the same thing. d gives new ones.)`));
+  }
+  if (r.replies.length === 0 && r.dropped === 0) {
     console.log(amber('(Could not read the replies. Raw output below.)'));
     console.log(r.raw);
   }

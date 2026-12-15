@@ -12,10 +12,15 @@ Draft, updated 2026-12-11.
 4. **More options.** "Different answers" gives two new replies. "Write your own" takes a reply typed in User 1's
    language and shows it in User 2's language.
 
-Replies never invent facts, numbers, times or commitments. Where one is needed, the reply offers to confirm, or
-leaves a blank in square brackets for User 1 to fill in, such as `[your company]`. A blank is a note to User 1,
-so it's always in User 1's language, in both halves of the reply. The model is told to do this, and the code
-copies User 1's blanks into the other half in case it doesn't.
+The model is told never to invent facts, numbers, times or commitments. Where one is needed, the reply offers to
+confirm, or leaves a blank in square brackets for User 1 to fill in, such as `[your company]`. A blank is a note
+to User 1, so it's always in User 1's language, in both halves of the reply. The model is told to do this, and
+the code copies User 1's blanks into the other half in case it doesn't.
+
+The model can still slip. On 2026-12-15 a German reply ([record](test-runs/2026-12-15-mismatch.md)) promised a list "bis zum Ende der Woche" (by the end of
+the week) while its English half left `[by when]` blank. So when the two halves of a reply have different numbers
+of blanks, the code leaves that reply out and says so, rather than show User 1 one thing to read and another to
+say. A slip that both halves share still gets through, which is why User 1 reads before speaking.
 
 ## Languages
 
